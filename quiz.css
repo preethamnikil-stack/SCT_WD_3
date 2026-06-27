@@ -1,0 +1,290 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    background:linear-gradient(
+        135deg,
+        #081120,
+        #111827,
+        #1f2937,
+        #0f172a
+    );
+
+    background-size:400% 400%;
+
+    animation:bgMove 15s ease infinite;
+
+    color:white;
+
+}
+
+/* ===========================
+   Animated Background
+=========================== */
+
+@keyframes bgMove{
+
+    0%{
+        background-position:left;
+    }
+
+    100%{
+        background-position:right;
+    }
+
+}
+
+.background{
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-1;
+
+}
+
+.background span{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(70px);
+
+    animation:float 10s infinite ease-in-out;
+
+}
+
+.background span:nth-child(1){
+
+    width:250px;
+    height:250px;
+
+    background:#00F5D4;
+
+    top:-60px;
+    left:-70px;
+
+}
+
+.background span:nth-child(2){
+
+    width:220px;
+    height:220px;
+
+    background:#4D96FF;
+
+    right:-70px;
+    bottom:-60px;
+
+}
+
+.background span:nth-child(3){
+
+    width:170px;
+    height:170px;
+
+    background:#8B5CF6;
+
+    left:15%;
+    bottom:10%;
+
+}
+
+.background span:nth-child(4){
+
+    width:160px;
+    height:160px;
+
+    background:#FF4D6D;
+
+    top:10%;
+    right:12%;
+
+}
+
+@keyframes float{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-35px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===========================
+   Main Container
+=========================== */
+
+.container{
+
+    width:500px;
+
+    padding:35px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+
+    0 0 35px rgba(0,0,0,.4),
+
+    0 0 40px rgba(0,245,212,.1);
+
+    transition:.4s;
+
+}
+
+.container:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+
+    0 0 40px rgba(0,245,212,.3);
+
+}
+
+.container h1{
+
+    text-align:center;
+
+    font-size:36px;
+
+    color:#00F5D4;
+
+    margin-bottom:25px;
+
+    letter-spacing:2px;
+
+}
+
+/* ===========================
+   TOP BAR
+=========================== */
+
+.top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:25px;
+
+}
+
+.score-box,
+.timer-box{
+
+    background:rgba(255,255,255,.08);
+
+    padding:12px 20px;
+
+    border-radius:15px;
+
+    font-weight:600;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.score-box i{
+
+    color:gold;
+
+}
+
+.timer-box i{
+
+    color:#00F5D4;
+
+}
+
+.timer-box{
+
+    color:#00F5D4;
+
+}
+
+/* ===========================
+   Progress Bar
+=========================== */
+
+.progress-area{
+
+    width:100%;
+
+    height:12px;
+
+    background:rgba(255,255,255,.1);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-bottom:25px;
+
+}
+
+.progress-bar{
+
+    width:10%;
+
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        #00F5D4,
+        #4D96FF
+    );
+
+    border-radius:20px;
+
+    transition:.5s;
+
+}
